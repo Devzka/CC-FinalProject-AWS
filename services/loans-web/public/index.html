@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipment Loans</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Equipment Loans</h1>
+    <p>Lab equipment checkout &mdash; served by loans-web, data in Amazon RDS MySQL.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>New loan</h2>
+      <form id="loan-form">
+        <label>Borrower name <input name="borrower_name" required maxlength="100"></label>
+        <label>Borrower ID <input name="borrower_id" required maxlength="30" placeholder="Student / staff ID"></label>
+        <label>Equipment <input name="equipment_name" required maxlength="100" placeholder="e.g. Epson Projector"></label>
+        <label>Asset code <input name="equipment_code" required maxlength="30" placeholder="e.g. PRJ-004"></label>
+        <label>Quantity <input name="quantity" type="number" min="1" value="1" required></label>
+        <label>Loan date <input name="loan_date" type="date" required></label>
+        <label>Due date <input name="due_date" type="date" required></label>
+        <label class="wide">Notes <input name="notes" maxlength="255"></label>
+        <button type="submit">Create loan</button>
+      </form>
+      <p id="form-msg" role="status"></p>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>Loans</h2>
+        <select id="filter" aria-label="Filter by status">
+          <option value="">All</option>
+          <option value="borrowed">Borrowed</option>
+          <option value="returned">Returned</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Borrower</th><th>Equipment</th><th>Qty</th><th>Loan</th><th>Due</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="loans"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

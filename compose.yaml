@@ -1,0 +1,24 @@
+# Runs on the EC2 host (Cloud9 instance). Images are pulled from Amazon ECR.
+# The database is Amazon RDS MySQL (not a container); its endpoint comes from .env.
+services:
+  loans-api:
+    image: ${ECR_REGISTRY}/equipment-loans-api:${IMAGE_TAG:-latest}
+    build: ./services/loans-api
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    expose:
+      - "3000"            # internal only; not published on the host
+    restart: unless-stopped
+
+  loans-web:
+    image: ${ECR_REGISTRY}/equipment-loans-web:${IMAGE_TAG:-latest}
+    build: ./services/loans-web
+    ports:
+      - "80:80"           # the only port published to the internet
+    depends_on:
+      - loans-api
+    restart: unless-stopped
