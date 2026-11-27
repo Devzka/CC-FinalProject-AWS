@@ -1,0 +1,16 @@
+{
+  "name": "loans-api",
+  "version": "0.1.0",
+  "description": "Equipment Loans CRUD API (Express + Amazon RDS MySQL)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}
