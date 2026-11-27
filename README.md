@@ -66,7 +66,7 @@ services/loans-api/       Node.js API, Dockerfile, tests
 services/loans-web/       nginx config, static UI, Dockerfile
 scripts/smoke-test.sh     CRUD test against a deployment
 docs/deployment-plan.md   step-by-step AWS setup, deploy, test, cleanup
-docs/architecture.svg/png architecture diagram
+docs/architecture.drawio/png architecture diagram
 docs/design-brief.pdf    design brief (Week 12 deliverable)
 ```
 
