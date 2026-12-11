@@ -73,13 +73,21 @@ curl -s localhost/api/health     # {"status":"ok","database":"reachable"}
 ## 4. Test (from a laptop)
 
 ```bash
-./scripts/smoke-test.sh <ec2-public-ip>
+bash scripts/smoke-test.sh <ec2-public-ip>
 ```
 
 The script runs GET /health, POST, GET (list + one), PUT (extend, return), PUT on a returned loan (expects 409), DELETE (expects 204) and GET (expects 404). Also check:
 
 - `http://<ec2-public-ip>/` shows the web UI with the same data.
 - Port 3306 on the RDS endpoint and port 3000 on the EC2 IP are **not** reachable from the laptop.
+
+To run every test (CRUD, persistence, security, failure and recovery) in one go, on the EC2 host:
+
+```bash
+./scripts/collect-evidence.sh <ec2-public-ip> | tee evidence-$(date +%F).log
+```
+
+Results of the last run are in [testing-evidence.md](testing-evidence.md).
 
 ## 5. Update
 
@@ -89,3 +97,13 @@ Change code, `git commit`, then on Cloud9: `git pull && docker compose build && 
 
 - Cloud9 stops the instance after 30 minutes idle. **Stop the RDS instance** manually after each session (RDS restarts it automatically after 7 days).
 - After grading: delete the RDS instance (no final snapshot), the Cloud9 environment, both ECR repositories and `loans-db-sg`.
+
+```bash
+aws rds delete-db-instance --db-instance-identifier equipment-loans-db --skip-final-snapshot --delete-automated-backups
+aws ecr delete-repository --repository-name equipment-loans-api --force
+aws ecr delete-repository --repository-name equipment-loans-web --force
+# after the RDS instance is gone (about 5 minutes):
+aws ec2 delete-security-group --group-id <loans-db-sg-id>
+```
+
+Then delete the Cloud9 environment in the console and end the lab session.

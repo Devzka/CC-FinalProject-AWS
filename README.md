@@ -82,9 +82,21 @@ The tests use an in-memory repository, so no database is needed.
 
 ## Deploy
 
-See [docs/deployment-plan.md](docs/deployment-plan.md).
+Step-by-step deployment, testing and cleanup instructions: [docs/deployment-plan.md](docs/deployment-plan.md).
+
+AWS services used: EC2 (via Cloud9), Amazon RDS for MySQL, Amazon ECR, VPC with security groups, Docker Compose on the host.
+
+## Testing evidence
+
+Results of the functional, data persistence, security and failure/recovery tests, with screenshots: [docs/testing-evidence.md](docs/testing-evidence.md). Run the tests again with `scripts/collect-evidence.sh <ec2-public-ip>`.
+
+## Cleanup
+
+Delete the billable resources when the evidence and the demo video are done (commands in [docs/deployment-plan.md](docs/deployment-plan.md#6-cost-control-and-cleanup)): RDS instance, ECR repositories, security group `loans-db-sg`, then the Cloud9 environment, and end the lab session.
 
 ## Progress
 
 - [x] Week 12: use case, architecture, design brief, starter code, deployment plan
-- [ ] Week 13: provision on AWS, deploy, collect evidence
+- [x] Week 13: provisioned on AWS, deployed, tests run and evidence collected
+- [ ] Demo video (3 to 5 minutes)
+- [ ] Clean up AWS resources
