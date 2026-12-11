@@ -65,7 +65,20 @@ Note on the crash test: `docker kill` and `docker stop` count as a manual stop, 
 
 Not tested: database failure. RDS is Single-AZ (see design limitations in the design brief), so a database outage means the API is unavailable until RDS is back. Whether the API reconnects by itself afterwards was not tested.
 
-## 5. As-built differences from the design brief
+## 5. AWS Console evidence
+
+| Screenshot | What it shows |
+|---|---|
+| `evidence/05-rds-console-summary.jpg` | RDS `equipment-loans-db`: Available, MySQL, db.t3.micro, us-east-1b, endpoint |
+| `evidence/06-rds-security-group-rule.jpg` | `loans-db-sg` inbound rule: 3306 only from the EC2 security group |
+| `evidence/07-rds-not-public.jpg` | Publicly accessible = No, LabVPC, private subnets, `loans-db-sg` active |
+| `evidence/08-ecr-repositories.jpg` | ECR repositories `equipment-loans-api` and `equipment-loans-web` (the `customer` and `employee` repos are from the earlier microservices lab) |
+| `evidence/09-ec2-security-group.jpg` | Inbound rules of the Cloud9/EC2 security group (port 80 open for the web UI) |
+| `evidence/10-lab-budget.png` | Lab budget panel: used $12.6 of $40 at the time of capture |
+
+Note: the EC2 security group also has ports 8080 and 8081 open to `0.0.0.0/0` and two SSH rules for the Cloud9 service range. These come from the Cloud9 environment and the earlier microservices lab, not from this project. Nothing in this project listens on 8080/8081. They should be removed or the environment deleted at cleanup.
+
+## 6. As-built differences from the design brief
 
 | Brief | As built | Why |
 |---|---|---|
@@ -75,7 +88,7 @@ Not tested: database failure. RDS is Single-AZ (see design limitations in the de
 | `./scripts/smoke-test.sh` | Run as `bash scripts/smoke-test.sh` or after `chmod +x` | File mode was not executable in git (fixed in this commit) |
 | Port 80 security group rule | Added `0.0.0.0/0` on port 80 to the Cloud9 instance security group | Needed for the web UI |
 
-## 6. How to reproduce
+## 7. How to reproduce
 
 On the EC2 (Cloud9) host, from the repository root:
 
